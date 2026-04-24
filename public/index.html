@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MittiPots — Handcrafted Earthenware</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --clay:   #b85c38;
+      --earth:  #7a3b1e;
+      --cream:  #f5efe6;
+      --sand:   #d4b896;
+      --dark:   #1c1008;
+      --smoke:  #f0e8dc;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 2.5rem;
+      background: var(--dark);
+      color: var(--cream);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+    }
+    .logo span { color: var(--clay); }
+    nav a { color: var(--sand); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 70vh;
+    }
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 4rem;
+      background: var(--dark);
+      color: var(--cream);
+    }
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .hero-text h1 em { color: var(--clay); font-style: italic; }
+    .hero-text p { color: var(--sand); line-height: 1.7; max-width: 380px; margin-bottom: 2rem; }
+    .hero-visual {
+      background: var(--clay);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 40%, rgba(255,255,255,0.15) 0%, transparent 70%);
+    }
+
+    .section-label {
+      text-align: center;
+      padding: 3rem 1rem 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--earth);
+    }
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      padding: 1rem 3rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+
+    .card-img {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      background: var(--smoke);
+    }
+    .card-body { padding: 1.4rem; }
+    .card-body h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.3rem; }
+    .card-body p { font-size: 0.85rem; color: #888; margin-bottom: 1rem; line-height: 1.5; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.4rem 1.4rem;
+    }
+    .price { font-size: 1.3rem; font-weight: 600; color: var(--earth); }
+    .price span { font-size: 0.75rem; color: #aaa; font-weight: 300; margin-left: 2px; }
+
+    .btn {
+      background: var(--clay);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.3rem;
+      border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--earth); }
+
+    .btn-hero {
+      display: inline-block;
+      background: var(--clay);
+      color: white;
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s;
+    }
+    .btn-hero:hover { background: var(--earth); }
+
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--dark);
+      color: var(--cream);
+      padding: 1rem 1.6rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s;
+      pointer-events: none;
+      z-index: 999;
+      border-left: 4px solid var(--clay);
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--dark);
+      color: var(--sand);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { height: 200px; }
+      .products { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Mitti<span>Pots</span></div>
+  <a href="/admin.html">Admin ↗</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Handcrafted with<br/><em>earth & fire</em></h1>
+    <p>Each piece is wheel-thrown and wood-fired by artisans in Rajasthan. No two pots are alike — that's the point.</p>
+    <button class="btn-hero" onclick="document.querySelector('.products').scrollIntoView({behavior:'smooth'})">
+      Shop Now
+    </button>
+  </div>
+  <div class="hero-visual">🏺</div>
+</section>
+
+<p class="section-label">— Our Collection —</p>
+<h2 class="section-title">Handpicked Earthenware</h2>
+
+<div class="products" id="products"></div>
+
+<footer>© 2025 MittiPots · Made with clay &amp; care in India</footer>
+
+<div id="toast"></div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  const RAZORPAY_KEY = "YOUR_KEY_ID"; // ← Replace with your rzp_test_ or rzp_live_ key
+
+  const catalogue = [
+    { name: "Classic Clay Pot",      emoji: "🏺", price: 199,  desc: "Unglazed terracotta, perfect for keeping water cool." },
+    { name: "Garden Planter",        emoji: "🪴", price: 299,  desc: "Wide-mouthed, drainage-ready. Great for herbs." },
+    { name: "Kulhad Set (6 pcs)",    emoji: "☕", price: 149,  desc: "Rustic chai cups loved across India." },
+    { name: "Matka Water Pot",       emoji: "💧", price: 349,  desc: "Traditional cooling jug — no electricity needed." },
+    { name: "Decorative Diyas (12)", emoji: "🪔", price: 99,   desc: "Hand-painted oil lamps for every festival." },
+    { name: "Premium Serving Bowl",  emoji: "🥣", price: 499,  desc: "Food-safe glaze, oven and dishwasher safe." },
+  ];
+
+  const grid = document.getElementById("products");
+
+  catalogue.forEach((item, i) => {
+    grid.innerHTML += `
+      <div class="card">
+        <div class="card-img">${item.emoji}</div>
+        <div class="card-body">
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+        </div>
+        <div class="card-footer">
+          <div class="price">₹${item.price} <span>INR</span></div>
+          <button class="btn" onclick="pay(${i})">Buy Now</button>
+        </div>
+      </div>`;
+  });
+
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 3500);
+  }
+
+  async function pay(index) {
+    const item = catalogue[index];
+    try {
+      const res = await fetch("/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: item.price })
+      });
+      const order = await res.json();
+
+      const rzp = new Razorpay({
+        key: RAZORPAY_KEY,
+        order_id: order.id,
+        amount: order.amount,
+        currency: "INR",
+        name: "MittiPots",
+        description: item.name,
+        theme: { color: "#b85c38" },
+
+        handler: async function (response) {
+          const verify = await fetch("/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              ...response,
+              cart: [{ name: item.name, price: item.price }],
+              amount: item.price
+            })
+          });
+          const result = await verify.json();
+          if (result.success) {
+            toast("✅ Order placed! We'll ship it soon.");
+          } else {
+            toast("❌ Payment failed. Please try again.");
+          }
+        },
+
+        modal: { ondismiss: () => toast("Payment cancelled.") }
+      });
+
+      rzp.open();
+    } catch (err) {
+      toast("❌ Could not connect to server.");
+      console.error(err);
+    }
+  }
+</script>
+</body>
+</html>
